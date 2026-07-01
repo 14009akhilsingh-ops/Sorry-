@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Small Message</title>
+<style>
+body{
+margin:0;font-family:Arial,sans-serif;
+height:100vh;display:flex;justify-content:center;align-items:center;
+background:linear-gradient(135deg,#ffe5ef,#fff6fb,#ffeef5);
+overflow:hidden;
+}
+.bg{
+position:fixed;inset:0;
+background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.5),transparent 35%),
+radial-gradient(circle at 80% 80%,rgba(255,255,255,.4),transparent 35%);
+animation:move 8s infinite alternate;
+}
+@keyframes move{to{transform:scale(1.08) translateY(-10px);}}
+.card{
+position:relative;z-index:2;
+background:#fff;padding:28px;border-radius:22px;
+max-width:420px;width:90%;
+text-align:center;
+box-shadow:0 12px 35px rgba(0,0,0,.15);
+}
+#env{font-size:70px;transition:.6s}
+button{
+padding:12px 28px;border:none;border-radius:25px;
+background:#ff5f8f;color:#fff;font-size:17px;cursor:pointer;
+}
+#msg{display:none;text-align:left;line-height:1.7;margin-top:18px;color:#444;min-height:210px}
+.spark{
+position:fixed;font-size:22px;pointer-events:none;
+animation:pop 1.2s forwards;
+}
+@keyframes pop{
+from{opacity:1;transform:translate(0,0) scale(1);}
+to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.8);}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="card">
+<div id="env">💌</div>
+<h2>A Small Message</h2>
+<p>I hope you'll read this.</p>
+<button onclick="openLetter()">Open ❤️</button>
+<div id="msg"><p id="typing"></p></div>
+</div>
+
+<script>
+const text=`I'm really sorry.
+
+I believed things without knowing the truth, and because of that I misunderstood you.
+
+I know I made mistakes, and I truly regret them.
+
+I'm not sending this to force you to forgive me or to expect anything from you.
+
+I just wanted to tell you that I'm genuinely sorry.
+
+No matter what, I wish you happiness and peace. ❤️`;
+
+let started=false;
+
+function sparkle(){
+ for(let i=0;i<24;i++){
+  let s=document.createElement("div");
+  s.className="spark";
+  s.innerHTML="✨";
+  s.style.left=(window.innerWidth/2)+"px";
+  s.style.top=(window.innerHeight/2)+"px";
+  s.style.setProperty("--x",(Math.random()*240-120)+"px");
+  s.style.setProperty("--y",(Math.random()*240-120)+"px");
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1200);
+ }
+}
+
+function openLetter(){
+ if(started) return;
+ started=true;
+ document.getElementById("env").style.transform="rotate(-15deg) scale(1.15)";
+ sparkle();
+ document.getElementById("msg").style.display="block";
+ let i=0;
+ function type(){
+   if(i<text.length){
+      const c=text.charAt(i);
+      document.getElementById("typing").innerHTML += (c=="\n")?"<br>":c;
+      i++;
+      setTimeout(type,28);
+   }
+ }
+ type();
+}
+</script>
+</body>
+</html>
